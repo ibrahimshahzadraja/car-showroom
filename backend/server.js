@@ -7,7 +7,6 @@ app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 app.use(express.static(path.join(__dirname, "..", "frontend", "dist")));
 
-// Feature route modules: each file owns a related group of endpoints.
 const routeModules = [
     "auth",
     "dashboard",
@@ -28,7 +27,6 @@ for (const name of routeModules) {
     app.use(router);
 }
 
-// Frontend SPA fallback (kept as in the original project).
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "..", "frontend", "dist", "index.html")));
 const port = Number(process.env.PORT || 3000);
 app.listen(port, () => console.log(`Smart Showroom API listening at http://localhost:${port}`));
